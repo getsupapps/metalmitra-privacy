@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — MetalMitra</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --card: #f8f9fa;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --accent: #58a6ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+    h2 {
+      margin: 28px 0 8px;
+      font-size: 1.15rem;
+    }
+    p, li { font-size: 0.96rem; }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Privacy Policy</h1>
+      <p class="meta"><strong>MetalMitra</strong> (<code>com.metalmitra.supapps</code>) &bull; Developed by SupApps (Vishvjit Goswami)</p>
+      <p class="meta">Last updated: December 22, 2026</p>
+    </header>
+
+    <p>
+      This Privacy Policy explains how <strong>MetalMitra</strong>, developed by <strong>SupApps</strong>
+      (operated by individual developer Vishvjit Goswami), handles information when you use the app.
+      MetalMitra is a gold and silver rate and billing calculator designed to work without user accounts or login.
+    </p>
+
+    <h2>1. Information Stored Locally on Your Device</h2>
+    <p>
+      Data you create or configure in MetalMitra is stored locally on your device using Android
+      <code>SharedPreferences</code>. This includes:
+    </p>
+    <ul>
+      <li>Saved calculation history, bills, and notes</li>
+      <li>Custom or manual gold and silver rates</li>
+      <li>Optional shop owner name and phone number entered for receipts</li>
+      <li>App preferences such as unit selection and theme mode</li>
+    </ul>
+    <p>
+      SupApps does not operate a backend server to collect, upload, or store this data.
+      If Android device backup is enabled on your phone, backup behavior is controlled by your
+      device settings and your operating system backup provider.
+    </p>
+
+    <h2>2. Live Rate Requests</h2>
+    <p>
+      When you fetch or refresh live gold and silver prices, the app makes an HTTPS request to the
+      third-party market rate API at <code>https://api.gold-api.com/price/</code>.
+      As with any standard internet request, the API provider may receive technical request metadata
+      such as your IP address, request timestamp, and standard HTTP headers. Processing of that
+      metadata is governed by the third-party provider's own policies.
+    </p>
+    <p>
+      If you prefer not to fetch live prices over the internet, you can enter manual rates directly inside the app.
+    </p>
+
+    <h2>3. Receipt Sharing</h2>
+    <p>
+      When you choose to share a bill receipt, MetalMitra generates a PNG image locally on your device
+      and opens Android's standard share sheet. Any shop details, phone number, or billing amounts
+      included on the receipt are shared solely with the app or recipient you select.
+    </p>
+
+    <h2>4. Data Selling and User Accounts</h2>
+    <p>
+      MetalMitra does not require registration or sign-in, and SupApps does not sell, rent, or trade
+      your personal information to third parties.
+    </p>
+
+    <h2>5. Data Deletion</h2>
+    <p>
+      Because your bills, notes, and settings are stored locally on your device, you remain in full control
+      of your data. You can delete it at any time by:
+    </p>
+    <ul>
+      <li>Removing saved bill entries directly inside the app</li>
+      <li>Clearing MetalMitra's storage/data from your phone's Android Settings</li>
+      <li>Uninstalling the app from your device</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      MetalMitra is a general-purpose billing and calculation utility and is not directed at children
+      under 13. SupApps does not knowingly collect personal information from children.
+    </p>
+
+    <h2>7. Rate Disclaimer</h2>
+    <p>
+      Live prices fetched from third-party APIs represent indicative market rates and may differ from
+      actual local jewellery rates in India or other regions due to import duties, GST, making charges,
+      purity differences, and local jeweller premiums.
+    </p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>
+      This Privacy Policy may be updated as MetalMitra evolves. Any updates will be published on this
+      page along with a revised "Last updated" date.
+    </p>
+
+    <h2>9. Contact</h2>
+    <div class="box">
+      <p style="margin: 0;">
+        If you have questions about this Privacy Policy or MetalMitra, contact:<br>
+        <strong>SupApps</strong> (Vishvjit Goswami)<br>
+        Email: <a href="mailto:hello.supapps@gmail.com">hello.supapps@gmail.com</a>
+      </p>
+    </div>
+
+    <footer>
+      &copy; 2026 SupApps &bull; MetalMitra
+    </footer>
+  </main>
+</body>
+</html>

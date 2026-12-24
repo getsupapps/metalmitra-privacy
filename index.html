@@ -79,99 +79,123 @@
   <main>
     <header>
       <h1>Privacy Policy</h1>
-      <p class="meta"><strong>MetalMitra</strong> (<code>com.metalmitra.supapps</code>) &bull; Developed by SupApps (Vishvjit Goswami)</p>
-      <p class="meta">Last updated: December 22, 2026</p>
+      <p class="meta"><strong>MetalMitra</strong> (<code>com.metalmitra.supapps</code>) &bull; Developed by getsupapps</p>
+      <p class="meta">Last updated: December 24, 2026</p>
     </header>
 
     <p>
-      This Privacy Policy explains how <strong>MetalMitra</strong>, developed by <strong>SupApps</strong>
-      (operated by individual developer Vishvjit Goswami), handles information when you use the app.
-      MetalMitra is a gold and silver rate and billing calculator designed to work without user accounts or login.
+      This Privacy Policy explains how <strong>MetalMitra</strong>, developed by <strong>getsupapps</strong>,
+      handles information when you use the Android app. MetalMitra is an offline-first gold and silver
+      jewellery billing calculator designed to work without user accounts, ads, or analytics.
     </p>
 
     <h2>1. Information Stored Locally on Your Device</h2>
     <p>
-      Data you create or configure in MetalMitra is stored locally on your device using Android
+      All data you create or configure in MetalMitra is stored locally on your device using Android
       <code>SharedPreferences</code>. This includes:
     </p>
     <ul>
-      <li>Saved calculation history, bills, and notes</li>
-      <li>Custom or manual gold and silver rates</li>
-      <li>Optional shop owner name and phone number entered for receipts</li>
-      <li>App preferences such as unit selection and theme mode</li>
+      <li>Saved bill estimates, calculation history, and notes</li>
+      <li>Custom or manual gold and silver counter rates, and cached live rates</li>
+      <li>Optional shop name and phone number entered in Settings for receipts</li>
+      <li>App preferences such as selected metal, purity, and theme mode</li>
     </ul>
     <p>
-      SupApps does not operate a backend server to collect, upload, or store this data.
-      If Android device backup is enabled on your phone, backup behavior is controlled by your
-      device settings and your operating system backup provider.
+      getsupapps does not operate a backend server to collect, upload, or store this data.
+      MetalMitra also disables Android cloud backup and device-to-device data extraction
+      (<code>allowBackup="false"</code>, with backup and extraction rules excluding app storage).
     </p>
 
-    <h2>2. Live Rate Requests</h2>
+    <h2>2. Live Rate Requests &amp; IP Metadata</h2>
     <p>
-      When you fetch or refresh live gold and silver prices, the app makes an HTTPS request to the
-      third-party market rate API at <code>https://api.gold-api.com/price/</code>.
-      As with any standard internet request, the API provider may receive technical request metadata
-      such as your IP address, request timestamp, and standard HTTP headers. Processing of that
-      metadata is governed by the third-party provider's own policies.
+      To fetch indicative live gold and silver spot prices in INR, MetalMitra makes direct HTTPS
+      requests to the public third-party API at <code>https://api.gold-api.com/price/</code>.
+      MetalMitra does not send your shop name, phone number, saved bills, notes, or calculations to
+      that API.
     </p>
     <p>
-      If you prefer not to fetch live prices over the internet, you can enter manual rates directly inside the app.
+      As with any standard HTTPS connection, your device's IP address, request timestamp, and basic
+      HTTP headers reach <code>api.gold-api.com</code> so it can return the rate response. That
+      third-party provider's own policies govern any technical logs it processes. getsupapps does not
+      operate <code>api.gold-api.com</code> and does not receive, view, or store your IP address.
+    </p>
+    <p>
+      You can tap the rate pill anytime to enter your own manual rate, and the calculator works offline
+      using your saved or custom rates.
     </p>
 
     <h2>3. Receipt Sharing</h2>
     <p>
-      When you choose to share a bill receipt, MetalMitra generates a PNG image locally on your device
-      and opens Android's standard share sheet. Any shop details, phone number, or billing amounts
-      included on the receipt are shared solely with the app or recipient you select.
+      When you explicitly tap Share, MetalMitra generates a PNG receipt image inside its private
+      temporary cache folder (<code>shared_receipts/</code>) and opens Android's standard share sheet
+      through a non-exported <code>FileProvider</code> with temporary read-only access. Shop details,
+      phone numbers, or bill amounts leave your device only when you choose a receiving app and
+      complete the share action; once shared, that app's privacy policy applies.
     </p>
 
-    <h2>4. Data Selling and User Accounts</h2>
+    <h2>4. No Ads, Analytics, Tracking, or Accounts</h2>
     <p>
-      MetalMitra does not require registration or sign-in, and SupApps does not sell, rent, or trade
-      your personal information to third parties.
+      MetalMitra contains no advertising SDKs, analytics SDKs, crash-reporting SDKs, tracking tools,
+      or account login features. getsupapps does not sell, rent, or trade user data.
     </p>
 
-    <h2>5. Data Deletion</h2>
+    <h2>5. App Permissions</h2>
+    <ul>
+      <li><code>INTERNET</code> &mdash; used only to fetch public gold and silver spot prices from <code>api.gold-api.com</code>.</li>
+      <li><code>VIBRATE</code> &mdash; used only for optional keypad haptic feedback.</li>
+    </ul>
     <p>
-      Because your bills, notes, and settings are stored locally on your device, you remain in full control
-      of your data. You can delete it at any time by:
+      MetalMitra does not request location, contacts, camera, microphone, SMS, call log, or shared
+      storage permissions.
+    </p>
+
+    <h2>6. Data Deletion</h2>
+    <p>
+      Because your data stays strictly on your device and no remote account exists, you can delete it
+      yourself at any time by:
     </p>
     <ul>
-      <li>Removing saved bill entries directly inside the app</li>
-      <li>Clearing MetalMitra's storage/data from your phone's Android Settings</li>
-      <li>Uninstalling the app from your device</li>
+      <li>Deleting an individual bill or using Clear History inside the History screen</li>
+      <li>Clearing the optional shop name and phone number in Settings</li>
+      <li>Clearing MetalMitra's storage/data from Android Settings &rarr; Apps &rarr; MetalMitra</li>
+      <li>Uninstalling MetalMitra from your device</li>
     </ul>
-
-    <h2>6. Children's Privacy</h2>
     <p>
-      MetalMitra is a general-purpose billing and calculation utility and is not directed at children
-      under 13. SupApps does not knowingly collect personal information from children.
+      Receipt images you already shared to third-party apps (such as WhatsApp or email) must be
+      deleted from those apps directly.
     </p>
 
-    <h2>7. Rate Disclaimer</h2>
+    <h2>7. Children's Privacy</h2>
     <p>
-      Live prices fetched from third-party APIs represent indicative market rates and may differ from
-      actual local jewellery rates in India or other regions due to import duties, GST, making charges,
-      purity differences, and local jeweller premiums.
+      MetalMitra is a jewellery calculation utility for adult users and shopkeepers and is not directed
+      at children under 13. getsupapps does not knowingly collect personal information from children.
     </p>
 
-    <h2>8. Changes to This Policy</h2>
+    <h2>8. Rate &amp; Estimate Disclaimer</h2>
+    <p>
+      Live rates are estimated from international spot prices plus an approximate Indian duty/markup
+      and may differ from actual local jeweller rates due to duty changes, GST, making charges, purity
+      differences, and local premiums. Estimates generated by MetalMitra are for reference only and are
+      not official exchange quotes or tax invoices.
+    </p>
+
+    <h2>9. Changes to This Policy</h2>
     <p>
       This Privacy Policy may be updated as MetalMitra evolves. Any updates will be published on this
-      page along with a revised "Last updated" date.
+      page with a revised "Last updated" date.
     </p>
 
-    <h2>9. Contact</h2>
+    <h2>10. Contact</h2>
     <div class="box">
       <p style="margin: 0;">
         If you have questions about this Privacy Policy or MetalMitra, contact:<br>
-        <strong>SupApps</strong> (Vishvjit Goswami)<br>
+        <strong>getsupapps</strong><br>
         Email: <a href="mailto:hello.supapps@gmail.com">hello.supapps@gmail.com</a>
       </p>
     </div>
 
     <footer>
-      &copy; 2026 SupApps &bull; MetalMitra
+      &copy; 2026 getsupapps &bull; MetalMitra
     </footer>
   </main>
 </body>
